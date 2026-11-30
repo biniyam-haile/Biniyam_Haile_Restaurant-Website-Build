@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Café Fausse palette — warm cream editorial system */
+    --cream: 40 43% 97%; /* #fbf8f2 */
+    --ink: 180 2% 18%; /* #2e3030 */
+    --sand: 45 27% 77%; /* #d5cdb6 */
+    --gold: 43 100% 92%; /* #fff4d7 */
+    --brand: 33 64% 33%; /* deep bronze #8a5a1e — derived from the warm ladder */
+    --brand-foreground: 40 43% 97%;
+
+    --background: var(--cream);
+    --foreground: var(--ink);
+    --card: 40 43% 97%;
+    --card-foreground: var(--ink);
+    --popover: 40 43% 97%;
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--cream);
+    --secondary: 43 24% 92%;
+    --secondary-foreground: var(--ink);
+    --muted: 43 24% 92%;
+    --muted-foreground: 43 9% 38%;
+    --accent: 43 24% 92%;
+    --accent-foreground: var(--ink);
+    --destructive: 0 58% 38%;
+    --destructive-foreground: var(--cream);
+    --border: var(--sand);
+    --input: var(--sand);
+    --ring: var(--brand);
+    --radius: 0px;
+    --sidebar-background: var(--cream);
+    --sidebar-foreground: var(--ink);
+    --sidebar-primary: var(--ink);
+    --sidebar-primary-foreground: var(--cream);
+    --sidebar-accent: 43 24% 92%;
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: var(--sand);
+    --sidebar-ring: var(--brand);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  ::selection {
+    background: hsl(var(--ink));
+    color: hsl(var(--cream));
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--brand));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Oversized editorial section headers (Fraunces) */
+  .display-xl {
+    @apply font-display font-light uppercase;
+    font-size: clamp(2.75rem, 9vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .display-lg {
+    @apply font-display font-light;
+    font-size: clamp(2rem, 5.5vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+  .eyebrow {
+    @apply font-body font-semibold uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: hsl(var(--brand));
+  }
+
+  /* Menu item dotted leader between name and price */
+  .leader {
+    @apply flex-1 border-b border-dotted mx-3;
+    border-color: hsl(var(--sand));
+    transform: translateY(-0.35em);
+    min-width: 2rem;
+  }
+
+  /* Editorial button: dark fill, hover inverts to brand */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-body font-semibold uppercase cursor-pointer;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    padding: 1rem 2rem;
+    min-height: 48px;
+    background: hsl(var(--ink));
+    color: hsl(var(--cream));
+    border: 1px solid hsl(var(--ink));
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
+  }
+  .btn-primary:hover {
+    background: hsl(var(--brand));
+    border-color: hsl(var(--brand));
+    color: hsl(var(--cream));
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 font-body font-semibold uppercase cursor-pointer;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    padding: 1rem 2rem;
+    min-height: 48px;
+    background: transparent;
+    color: hsl(var(--ink));
+    border: 1px solid hsl(var(--ink));
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
+  }
+  .btn-secondary:hover {
+    background: hsl(var(--ink));
+    color: hsl(var(--cream));
+  }
+  .btn-primary:disabled,
+  .btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Form fields — sharp, bottom-heavy editorial style */
+  .field {
+    @apply w-full font-body;
+    background: transparent;
+    border: 1px solid hsl(var(--sand));
+    padding: 0.85rem 1rem;
+    min-height: 48px;
+    font-size: 1rem;
+    color: hsl(var(--ink));
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+  .field:focus {
+    outline: none;
+    border-color: hsl(var(--brand));
+    box-shadow: 0 1px 0 0 hsl(var(--brand));
+  }
+  .field::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Nav link with offset underline on hover (from editorial refs) */
+  .nav-link {
+    @apply font-body font-medium uppercase relative;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    padding: 0.5rem 0;
+    transition: color 180ms ease;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.1em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease;
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Scroll-reveal (transform/opacity only, reduced-motion safe) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+    transition:
+      opacity 600ms ease-out,
+      transform 600ms ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .marquee-track {
+      animation: none !important;
+    }
+  }
+
+  /* Image marquee */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 36s linear infinite;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
